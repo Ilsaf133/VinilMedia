@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6c4520a028d74930be2945d52db8c1cc" Name="Diagram1">
+        <EntityTypeShape EntityType="MediaCollectionModel.Albums" Width="1.5" PointX="5.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MediaCollectionModel.Artists" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MediaCollectionModel.Copies" Width="1.5" PointX="7.5" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="MediaCollectionModel.Roles" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MediaCollectionModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="MediaCollectionModel.Trades" Width="1.5" PointX="12.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MediaCollectionModel.Users" Width="1.5" PointX="3" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MediaCollectionModel.Wishlist" Width="1.5" PointX="10.5" PointY="4.375" IsExpanded="true" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Albums_Artists" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Albums_Experts" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Copies_Albums" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Wishlist_Albums" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Copies_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Trades_Copies" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Trades_Buyer" ManuallyRouted="false" />
+        <AssociationConnector Association="MediaCollectionModel.FK_Wishlist_Users" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

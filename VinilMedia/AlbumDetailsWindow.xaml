@@ -1,0 +1,33 @@
+﻿<Window x:Class="VinilMedia.AlbumDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VinilMedia"
+        mc:Ignorable="d"
+        Title="AlbumDetailsWindow" Height="450" Width="800">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock x:Name="AlbumTitle" FontSize="18" FontWeight="SemiBold" Foreground="#007ACC"/>
+            <TextBlock x:Name="ArtistName" FontSize="14" Foreground="#666"/>
+        </StackPanel>
+
+        <DataGrid x:Name="CopiesGrid" Grid.Row="1" AutoGenerateColumns="False" 
+                  IsReadOnly="True" Background="White" BorderBrush="#DDD" BorderThickness="1"
+                  AlternatingRowBackground="#F5F5F5" FontSize="13">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID копии" Binding="{Binding ID_copy}" Width="80"/>
+                <DataGridTextColumn Header="Владелец" Binding="{Binding User.Full_name}" Width="150"/>
+                <DataGridTextColumn Header="Состояние" Binding="{Binding Condition}" Width="100"/>
+                <DataGridTextColumn Header="Цена покупки" Binding="{Binding Purchase_price, StringFormat={}{0:C2}}" Width="120"/>
+                <DataGridTextColumn Header="Дата покупки" Binding="{Binding Birthday,StringFormat={}{0:dd.MM.yyyy}}" Width="120"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

@@ -1,0 +1,38 @@
+﻿<Page x:Class="VinilMedia.Views.ExpertPanelPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ExpertPanelPage" Background="#F0F0F0">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Альбомы, требующие подтверждения" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+        <DataGrid x:Name="AlbumsGrid" Grid.Row="1" AutoGenerateColumns="False" 
+                  Background="White" BorderBrush="#DDD" BorderThickness="1"
+                  AlternatingRowBackground="#F5F5F5" FontSize="13"
+                  SelectionChanged="AlbumsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ID_album}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title_album}" Width="200"/>
+                <DataGridTextColumn Header="Исполнитель" Binding="{Binding Artists.Name_artist}" Width="150"/>
+                <DataGridTextColumn Header="Редкость" Binding="{Binding Rarity}" Width="100"/>
+                <DataGridTextColumn Header="Подтвердил" Binding="{Binding Verified_by}" Width="80"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Birthday,StringFormat={}{0:dd.MM.yyyy }}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <TextBlock Text="Новая редкость:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox x:Name="RarityCombo" Width="120" Margin="0,0,10,0">
+                <ComboBoxItem Content="common"/>
+                <ComboBoxItem Content="rare"/>
+                <ComboBoxItem Content="very rare"/>
+            </ComboBox>
+            <Button Content="Подтвердить" Click="Verify_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Page>
